@@ -1,0 +1,78 @@
+from __future__ import annotations
+
+from pydantic import Field
+from typing_extensions import NotRequired, TypedDict
+
+from ..core import UNSET, Optional, SdkBaseModel
+from .cmk_secret_config import CmkSecretConfig, CmkSecretConfigDict
+from .custom_secret_config import CustomSecretConfig, CustomSecretConfigDict
+from .enums.server_protocol_update_location_object_storage_request import (
+    ServerProtocolUpdateLocationObjectStorageRequestOrStr,
+)
+from .object_storage_federated_identity_config import (
+    ObjectStorageFederatedIdentityConfig,
+    ObjectStorageFederatedIdentityConfigDict,
+)
+
+
+class UpdateLocationObjectStorageRequest(SdkBaseModel):
+    location_arn: str = Field(alias="LocationArn")
+    """Specifies the ARN of the object storage system location that you're updating."""
+
+    server_port: Optional[int] = Field(default=UNSET, alias="ServerPort")
+    """Specifies the port that your object storage server accepts inbound network traffic on (for example, port 443)."""
+
+    server_protocol: Optional[ServerProtocolUpdateLocationObjectStorageRequestOrStr] = Field(
+        default=UNSET, alias="ServerProtocol"
+    )
+    """Specifies the protocol that your object storage server uses to communicate."""
+
+    subdirectory: Optional[str] = Field(default=UNSET, alias="Subdirectory")
+    """Specifies the object prefix for your object storage server. If this is a source location, DataSync only copies
+    objects with this prefix. If this is a destination location, DataSync writes all objects with this prefix."""
+
+    server_hostname: Optional[str] = Field(default=UNSET, alias="ServerHostname")
+    """Specifies the domain name or IP address (IPv4 or IPv6) of the object storage server that your DataSync agent
+    connects to."""
+
+    access_key: Optional[str] = Field(default=UNSET, alias="AccessKey")
+    """Specifies the access key (for example, a user name) if credentials are required to authenticate with the object
+    storage server."""
+
+    secret_key: Optional[str] = Field(default=UNSET, alias="SecretKey")
+    """Specifies the secret key (for example, a password) if credentials are required to authenticate with the object
+    storage server. If you provide a secret using SecretKey, but do not provide secret configuration details using
+    CmkSecretConfig or CustomSecretConfig, then DataSync stores the token using your Amazon Web Services account's
+    Secrets Manager secret."""
+
+    federated_identity: Optional[ObjectStorageFederatedIdentityConfig] = Field(default=UNSET, alias="FederatedIdentity")
+    agent_arns: Optional[list[str]] = Field(default=UNSET, alias="AgentArns")
+    """(Optional) Specifies the Amazon Resource Names (ARNs) of the DataSync agents that can connect with your object
+    storage system. If you are setting up an agentless cross-cloud transfer, you do not need to specify a value for this
+    parameter. You cannot add or remove agents from a storage location after you initially create it."""
+
+    server_certificate: Optional[str] = Field(default=UNSET, alias="ServerCertificate")
+    """Specifies a certificate chain for DataSync to authenticate with your object storage system if the system uses a
+    private or self-signed certificate authority (CA). You must specify a single .pem file with a full certificate chain
+    (for example, file:///home/user/.ssh/object_storage_certificates.pem). The certificate chain might include: The
+    object storage system's certificate All intermediate certificates (if there are any) The root certificate of the
+    signing CA You can concatenate your certificates into a .pem file (which can be up to 32768 bytes before base64
+    encoding). The following example c"""
+
+    cmk_secret_config: Optional[CmkSecretConfig] = Field(default=UNSET, alias="CmkSecretConfig")
+    custom_secret_config: Optional[CustomSecretConfig] = Field(default=UNSET, alias="CustomSecretConfig")
+
+
+class UpdateLocationObjectStorageRequestDict(TypedDict):
+    location_arn: str
+    server_port: NotRequired[int]
+    server_protocol: NotRequired[ServerProtocolUpdateLocationObjectStorageRequestOrStr]
+    subdirectory: NotRequired[str]
+    server_hostname: NotRequired[str]
+    access_key: NotRequired[str]
+    secret_key: NotRequired[str]
+    federated_identity: NotRequired[ObjectStorageFederatedIdentityConfigDict]
+    agent_arns: NotRequired[list[str]]
+    server_certificate: NotRequired[str]
+    cmk_secret_config: NotRequired[CmkSecretConfigDict]
+    custom_secret_config: NotRequired[CustomSecretConfigDict]
